@@ -46,6 +46,6 @@
   try {
     if (ref && R.test(ref)) sessionStorage.setItem("acz_ref", ref.toUpperCase());
     ref = sessionStorage.getItem("acz_ref");
-  } catch (e) { ref = ref && R.test(ref) ? ref.toUpperCase() : null; }
+  } catch { ref = ref && R.test(ref) ? ref.toUpperCase() : null; }
   if (ref) document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) { a.href = a.href.replace("%23SITE", "%23" + ref); });
 })();
