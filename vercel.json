@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/beauty-partners", "destination": "/beauty-creators/", "permanent": true },
+    { "source": "/beauty-partners/:path*", "destination": "/beauty-creators/", "permanent": true }
+  ]
+}
