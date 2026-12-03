@@ -222,6 +222,11 @@ button{font-family:inherit;cursor:pointer}
    FAQ
 ══════════════════════════════════════════ */
 .faq{padding:56px 22px;background:#fff}
+.space{background:var(--bg);padding:56px 0}
+.space .sec-head{padding:0 22px}
+.space .g-item.tall{height:364px}
+.space-video{max-width:320px;margin:24px auto 0;padding:0 22px}
+.space-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--dark)}
 .faq-inner{max-width:640px;margin:0 auto}
 .faq-item{border-bottom:1px solid var(--border)}
 .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -313,6 +318,9 @@ button{font-family:inherit;cursor:pointer}
   /* Gallery desktop — 4 cols */
   .results{padding:80px 0}
   .results .sec-head{padding:0 48px}
+  .space{padding:80px 0}
+  .space .sec-head{padding:0 48px}
+  .space .g-item.tall,.space .g-item.wide{height:465px}
   .gallery{grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;padding:0 5px}
   .g-item.tall  {height:320px}
   .g-item.mid   {height:260px}
@@ -344,6 +352,7 @@ button{font-family:inherit;cursor:pointer}
   .cards{padding-right:64px}
   .swipe-tip{padding-right:64px}
   .results .sec-head{padding:0 64px}
+  .space .sec-head{padding:0 64px}
   .gallery{padding:0 64px;gap:6px}
   .about,.faq,.contact,.footer{padding-left:64px;padding-right:64px}
 }
@@ -360,6 +369,7 @@ button{font-family:inherit;cursor:pointer}
     <a href="/menu/">Menu</a>
     <a href="#resultados">Resultados</a>
     <a href="#sobre">Sobre</a>
+    <a href="#espaco">Espaço</a>
     <a href="#faq">Dúvidas</a>
     <a href="https://wa.me/5521970569987" class="nb btn" target="_blank" style="min-height:auto;padding:9px 22px">Agendar</a>
   </nav>
@@ -375,6 +385,7 @@ button{font-family:inherit;cursor:pointer}
   <a href="/menu/"       onclick="closeMenu()">Menu e valores</a>
   <a href="#resultados"  onclick="closeMenu()">Resultados</a>
   <a href="#sobre"       onclick="closeMenu()">Sobre</a>
+  <a href="#espaco"      onclick="closeMenu()">Por dentro da clínica</a>
   <a href="#faq"         onclick="closeMenu()">Dúvidas</a>
   <a href="#contato"     onclick="closeMenu()">Contato</a>
   <a href="https://wa.me/5521970569987" class="menu-wpp" target="_blank" onclick="closeMenu()">Agendar no WhatsApp</a>
@@ -384,9 +395,11 @@ button{font-family:inherit;cursor:pointer}
 <!-- ══ HERO ══════════════════════════════════ -->
 <section class="hero">
   <div class="hero-img">
-    <img src="hero-andreia.jpg"
+    <img src="hero-andreia-800.webp"
+         srcset="hero-andreia-480.webp 480w, hero-andreia-800.webp 800w, hero-andreia.jpg 952w"
+         sizes="(min-width: 768px) 50vw, 100vw"
          alt="Andréia Cezar — Esteticista e Cosmetóloga"
-         loading="eager">
+         width="952" height="1600" loading="eager" fetchpriority="high">
   </div>
   <div class="hero-body rv">
     <span class="hero-pre">Bem-vinda à</span>
@@ -575,10 +588,10 @@ button{font-family:inherit;cursor:pointer}
 <section class="about" id="sobre">
   <div class="about-photos rv">
     <div class="about-acc"></div>
-    <img class="about-main" src="sobre-andreia.jpg"
-         alt="Andréia Cezar" loading="lazy">
-    <img class="about-sec"  src="sobre-procedimento.jpg"
-         alt="Andréia Cezar realizando procedimento" loading="lazy">
+    <img class="about-main" src="andreia-retrato-640.webp"
+         alt="Andréia Cezar" width="640" height="800" loading="lazy">
+    <img class="about-sec"  src="andreia-atendimento-600.webp"
+         alt="Andréia Cezar em atendimento facial" width="600" height="600" loading="lazy">
   </div>
   <div class="rv">
     <span class="script">Quem é</span>
@@ -594,6 +607,40 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <a href="https://wa.me/5521970569987" class="btn btn-g btn-full" target="_blank">Agendar Avaliação Gratuita</a>
   </div>
+</section>
+
+
+<!-- ══ POR DENTRO ═════════════════════════════ -->
+<section class="space" id="espaco">
+<div class="sec-head rv">
+<span class="script">Por dentro</span>
+<h2 class="h2">O cuidado em<br><em>cada etapa</em></h2>
+<div class="rule c"><div class="rule-d"></div></div>
+<p class="muted">Um pouco do dia a dia no espaço da Andréia, com clientes reais.</p>
+</div>
+<div class="gallery rv">
+<div class="g-item tall">
+<img src="creators-boas-vindas-640.webp" alt="Tratamento corporal" loading="lazy">
+<div class="g-label"><span class="g-name">Tratamento corporal</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div class="g-item mid">
+<img src="espaco-logo-640.webp" alt="Logo dourado da Andréia Cezar Estética Avançada na parede do espaço" loading="lazy">
+</div>
+<div class="g-item short">
+<img src="tratamento-facial-640.webp" alt="Tratamento facial" loading="lazy">
+<div class="g-label"><span class="g-name">Tratamento facial</span></div>
+</div>
+</div>
+<div class="g-item wide">
+<img src="creators-post-640.webp" alt="Alta frequência" loading="lazy" style="object-position:center 30%">
+<div class="g-label"><span class="g-name">Alta frequência</span></div>
+</div>
+</div>
+<div class="space-video rv"><video src="creators-video.mp4" poster="creators-video-poster.webp" controls playsinline preload="none" aria-label="Vídeo da Andréia em atendimento"></video></div>
+<div style="text-align:center;padding:28px 22px 0">
+<a href="https://wa.me/5521970569987" class="btn btn-g" target="_blank" style="min-width:240px;margin:0 auto">Agendar Avaliação Gratuita</a>
+</div>
 </section>
 
 
@@ -709,6 +756,7 @@ button{font-family:inherit;cursor:pointer}
         <div class="flinks">
           <a href="#resultados">Resultados</a>
           <a href="#sobre">Sobre</a>
+          <a href="#espaco">Por dentro</a>
           <a href="#faq">Dúvidas</a>
           <a href="#contato">Agendar</a>
           <a href="privacidade.html">Privacidade</a>
