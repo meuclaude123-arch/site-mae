@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Menu de serviços · Andréia Cezar Estética Avançada</title>
+<meta name="description" content="Todos os serviços e valores da Andréia Cezar Estética Avançada: faciais, injetáveis, corporal, Criodermis, depilação a laser, combos, pacotes e o Beauty Club.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="../LOGO.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Menu de serviços · Andréia Cezar Estética Avançada">
+<meta property="og:description" content="Valores, combos, pacotes e as assinaturas do Beauty Club. Agende pelo WhatsApp.">
+<meta property="og:url" content="https://www.andreiacezar.com.br/menu/">
+<meta property="og:image" content="https://www.andreiacezar.com.br/hero-andreia.jpg">
+<link rel="canonical" href="https://www.andreiacezar.com.br/menu/">
+<meta name="theme-color" content="#161616">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--dark:#161616;--bg:#FDFAF6;--bg2:#F7F2EB;--muted:#7A7A7A;--rose:#B18A83;--line:rgba(193,149,70,.22);
+  --gg:linear-gradient(135deg,#9A6B1E,#C99030 40%,#F0C46A);--gold:#9A6B1E}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:#2E2E2E;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.serif,h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--dark)}
+.top{position:sticky;top:0;z-index:20;background:rgba(253,250,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;max-width:960px;margin:0 auto}
+.bar img{height:44px}
+.bar .back{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-height:44px;display:flex;align-items:center}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;max-width:960px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;min-height:40px;display:flex;align-items:center}
+.tabs a.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+main{max-width:960px;margin:0 auto;padding:0 18px 120px}
+.hero{text-align:center;padding:38px 0 18px}
+.hero .script{font-family:'Great Vibes',cursive;font-size:1.9rem;color:var(--rose)}
+.hero h1{font-size:2.4rem;line-height:1.05}
+.hero p{color:var(--muted);font-size:.9rem;max-width:520px;margin:10px auto 0}
+section{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:22px}
+section h2{font-size:1.9rem;line-height:1.1;margin-bottom:6px}
+.note{font-size:.85rem;color:var(--muted);margin:4px 0 14px;max-width:640px}
+.list{list-style:none}
+.it{display:flex;align-items:baseline;gap:8px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.it .n{font-size:.98rem}
+.it .n small{display:block;font-size:.72rem;color:var(--gold);letter-spacing:.02em}
+.it .d{flex:1}
+.it .p{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;white-space:nowrap;color:var(--dark)}
+.it .p s{font-weight:400;color:var(--muted);font-size:.95rem;margin-right:4px}
+.it .p.soft{font-family:'Jost',sans-serif;font-size:.8rem;font-weight:400;color:var(--muted)}
+.badge{font-style:normal;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gg);color:var(--dark);padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:4px}
+.promo{background:var(--dark);color:#fff;border-radius:18px;padding:26px 22px;text-align:center;margin-top:8px}
+.promo h2{color:#fff}
+.promo .big{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:600;background:var(--gg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.promo p{color:rgba(255,255,255,.7);font-size:.85rem;margin-top:6px}
+h3.sub{font-size:1.3rem;margin:18px 0 8px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h4{font-size:1.25rem}
+.card .inc{font-size:.8rem;color:var(--muted);margin:4px 0 8px}
+.card .price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600}
+.save{font-size:.74rem;color:var(--gold)}
+.club-intro{background:var(--bg2);border-radius:18px;padding:22px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px;margin-top:14px}
+.steps li{counter-increment:s;display:flex;gap:12px;font-size:.9rem}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--gg);color:var(--dark);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.plan.hi{border:2px solid #C99030}
+.plan .ptag{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.plan h4{font-size:1.5rem}
+.plan .pp{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;line-height:1}
+.plan .pp span{font-size:1rem;font-weight:400;color:var(--muted)}
+.plan ul{list-style:none;font-size:.88rem;display:grid;gap:4px;flex:1}
+.plan ul li::before{content:"✓ ";color:#C99030;font-weight:600}
+.faq{margin-top:18px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;min-height:32px;list-style:none}
+.faq summary::after{content:" +";color:var(--gold)}
+.faq details[open] summary::after{content:" −"}
+.faq p{font-size:.88rem;color:var(--muted);margin-top:6px}
+.pay{display:grid;gap:8px;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--gg);color:var(--dark)}
+.btn.ghost{background:transparent;border:1px solid var(--dark);margin-top:6px}
+.float{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#1F7A4D;color:#fff;white-space:nowrap}
+.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:40px}
+@media(min-width:760px){.hero h1{font-size:3.2rem}.promo{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:20px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a href="../" aria-label="Voltar ao site"><img src="../LOGO.png" alt="Andréia Cezar Estética Avançada"></a>
+    <a class="back" href="../">← Site</a>
+  </div>
+  <nav class="tabs" aria-label="Seções do menu">
+    <a href="#promocao">Promoção</a>
+    <a href="#facial">Faciais</a>
+    <a href="#injetaveis">Injetáveis</a>
+    <a href="#corporal">Corporal</a>
+    <a href="#criodermis">Criolipólise</a>
+    <a href="#laser">Depilação a laser</a>
+    <a href="#capilar">Capilar</a>
+    <a href="#outros">Outros cuidados</a>
+    <a href="#combos">Combos</a>
+    <a href="#pacotes">Pacotes</a>
+    <a href="#beauty-club">Beauty Club</a>
+    <a href="#pagamento">Pagamento</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <span class="script">Menu de serviços</span>
+    <h1>Andréia Cezar<br>Estética Avançada</h1>
+    <p>Valores por sessão. A indicação de cada tratamento é feita pela Andréia; quando houver dúvida, começamos por uma avaliação.</p>
+  </div>
+
+  <section id="promocao" style="border:0;margin-top:0;padding-top:6px">
+    <div class="promo">
+      <div><h2>Limpeza de pele premium</h2><p>Promoção de inauguração, válida até 31/01/2027. Não soma com outros descontos, combos ou pacotes.</p></div>
+      <div><p style="margin:0"><s>R$ 179,00</s></p><div class="big">R$ 149,00</div></div>
+    </div>
+  </section>
+
+  <section id="facial">
+    <h2>Faciais</h2>
+    
+    <ul class="list">
+<li class="it"><span class="n">Limpeza de pele premium <em class="badge">promoção</em></span><span class="d"></span><span class="p"><s>R$ 179,00</s> R$ 149,00</span></li>
+<li class="it"><span class="n">Peeling químico</span><span class="d"></span><span class="p">R$ 249,00</span></li>
+<li class="it"><span class="n">Peeling de diamante</span><span class="d"></span><span class="p">R$ 89,00</span></li>
+<li class="it"><span class="n">Peeling enzimático</span><span class="d"></span><span class="p">R$ 149,00</span></li>
+<li class="it"><span class="n">Microagulhamento facial</span><span class="d"></span><span class="p">R$ 399,00</span></li>
+<li class="it"><span class="n">Dermaplaning</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">LEDterapia facial</span><span class="d"></span><span class="p">R$ 79,00</span></li>
+<li class="it"><span class="n">Radiofrequência facial</span><span class="d"></span><span class="p">R$ 149,00</span></li>
+<li class="it"><span class="n">Jato de plasma</span><span class="d"></span><span class="p">R$ 399,00</span></li>
+<li class="it"><span class="n">Tratamento estético para acne</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">Tratamento para melasma</span><span class="d"></span><span class="p">R$ 249,00</span></li>
+<li class="it"><span class="n">Tratamento para rejuvenescimento</span><span class="d"></span><span class="p">R$ 149,00</span></li>
+<li class="it"><span class="n">Tratamento para poros dilatados</span><span class="d"></span><span class="p">R$ 149,00</span></li>
+<li class="it"><span class="n">Drenagem linfática facial</span><span class="d"></span><span class="p">R$ 119,00</span></li>
+    </ul>
+  </section>
+
+  <section id="injetaveis">
+    <h2>Injetáveis e harmonização</h2>
+    <p class="note">Os injetáveis começam pela avaliação de harmonização facial (R$ 99,00), que é abatida do valor se você fizer o tratamento. É nela que a Andréia indica o que faz sentido para você.</p>
+    <ul class="list">
+<li class="it"><span class="n">Avaliação para harmonização facial</span><span class="d"></span><span class="p">R$ 99,00</span></li>
+<li class="it"><span class="n">Toxina botulínica – terço superior</span><span class="d"></span><span class="p">R$ 849,00</span></li>
+<li class="it"><span class="n">Toxina botulínica – full face</span><span class="d"></span><span class="p">R$ 1.499,00</span></li>
+<li class="it"><span class="n">Toxina botulínica – sorriso gengival</span><span class="d"></span><span class="p">R$ 399,00</span></li>
+<li class="it"><span class="n">Preenchimento labial – 1 ml</span><span class="d"></span><span class="p">R$ 499,00</span></li>
+<li class="it"><span class="n">Preenchimento de mento – 1 ml</span><span class="d"></span><span class="p">R$ 499,00</span></li>
+<li class="it"><span class="n">Preenchimento mandibular – 1 ml</span><span class="d"></span><span class="p">R$ 499,00</span></li>
+<li class="it"><span class="n">Preenchimento de malar – 1 ml</span><span class="d"></span><span class="p">R$ 499,00</span></li>
+<li class="it"><span class="n">Preenchimento de sulco nasogeniano – 1 ml</span><span class="d"></span><span class="p">R$ 499,00</span></li>
+<li class="it"><span class="n">Preenchimento de olheiras – 1 ml</span><span class="d"></span><span class="p">R$ 499,00</span></li>
+<li class="it"><span class="n">Preenchimento de têmporas – 1 ml</span><span class="d"></span><span class="p">R$ 499,00</span></li>
+<li class="it"><span class="n">Sculptra</span><span class="d"></span><span class="p">R$ 1.799,00</span></li>
+<li class="it"><span class="n">Radiesse</span><span class="d"></span><span class="p">R$ 1.599,00</span></li>
+<li class="it"><span class="n">Outros bioestimuladores</span><span class="d"></span><span class="p soft">na avaliação</span></li>
+<li class="it"><span class="n">Skinbooster</span><span class="d"></span><span class="p">R$ 699,00</span></li>
+<li class="it"><span class="n">Fios de PDO lisos</span><span class="d"></span><span class="p">R$ 399,00</span></li>
+<li class="it"><span class="n">Fios de PDO de tração</span><span class="d"></span><span class="p">R$ 899,00</span></li>
+<li class="it"><span class="n">Intradermoterapia</span><span class="d"></span><span class="p">R$ 249,00</span></li>
+    </ul>
+  </section>
+
+  <section id="corporal">
+    <h2>Corporal</h2>
+    
+    <ul class="list">
+<li class="it"><span class="n">Drenagem linfática corporal</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">Massagem modeladora</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">Massagem relaxante</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">Massagem com pedras quentes</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">Radiofrequência corporal</span><span class="d"></span><span class="p">R$ 149,00</span></li>
+<li class="it"><span class="n">Ultrassom estético</span><span class="d"></span><span class="p">R$ 129,00</span></li>
+<li class="it"><span class="n">Ultracavitação</span><span class="d"></span><span class="p">R$ 149,00</span></li>
+<li class="it"><span class="n">Endermoterapia</span><span class="d"></span><span class="p">R$ 129,00</span></li>
+<li class="it"><span class="n">Corrente russa</span><span class="d"></span><span class="p">R$ 99,00</span></li>
+<li class="it"><span class="n">Eletroestimulação</span><span class="d"></span><span class="p">R$ 99,00</span></li>
+<li class="it"><span class="n">Manta térmica</span><span class="d"></span><span class="p">R$ 89,00</span></li>
+<li class="it"><span class="n">Tratamento para gordura localizada</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">Tratamento para celulite</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">Tratamento para flacidez corporal</span><span class="d"></span><span class="p">R$ 179,00</span></li>
+<li class="it"><span class="n">Tratamento para estrias</span><span class="d"></span><span class="p">R$ 249,00</span></li>
+<li class="it"><span class="n">Esfoliação corporal</span><span class="d"></span><span class="p">R$ 99,00</span></li>
+    </ul>
+  </section>
+
+  <section id="criodermis">
+    <h2>Criolipólise · Criodermis 2.0</h2>
+    <p class="note">O aparelho é alugado e atende em dias de locação. Fale com a gente pelo WhatsApp para saber as próximas datas.</p>
+    <ul class="list">
+<li class="it"><span class="n">Criolipólise – Criodermis 2.0</span><span class="d"></span><span class="p">R$ 299,00</span></li>
+    </ul>
+  </section>
+
+  <section id="laser">
+    <h2>Depilação a laser</h2>
+    <p class="note">Preço por sessão e por região. O laser atende em dias de locação do equipamento: chame no WhatsApp para entrar na lista e ser avisada das datas.</p>
+    <ul class="list">
+<li class="it"><span class="n">Axilas</span><span class="d"></span><span class="p">R$ 49,00</span></li>
+<li class="it"><span class="n">Virilha simples</span><span class="d"></span><span class="p">R$ 69,00</span></li>
+<li class="it"><span class="n">Virilha completa</span><span class="d"></span><span class="p">R$ 109,00</span></li>
+<li class="it"><span class="n">Região perianal</span><span class="d"></span><span class="p">R$ 49,00</span></li>
+<li class="it"><span class="n">Buço</span><span class="d"></span><span class="p">R$ 29,00</span></li>
+<li class="it"><span class="n">Queixo</span><span class="d"></span><span class="p">R$ 39,00</span></li>
+<li class="it"><span class="n">Face completa</span><span class="d"></span><span class="p">R$ 99,00</span></li>
+<li class="it"><span class="n">Meia perna</span><span class="d"></span><span class="p">R$ 99,00</span></li>
+<li class="it"><span class="n">Pernas completas</span><span class="d"></span><span class="p">R$ 169,00</span></li>
+<li class="it"><span class="n">Braços</span><span class="d"></span><span class="p">R$ 119,00</span></li>
+<li class="it"><span class="n">Abdômen</span><span class="d"></span><span class="p">R$ 89,00</span></li>
+<li class="it"><span class="n">Tórax</span><span class="d"></span><span class="p">R$ 119,00</span></li>
+<li class="it"><span class="n">Costas</span><span class="d"></span><span class="p">R$ 149,00</span></li>
+<li class="it"><span class="n">Glúteos</span><span class="d"></span><span class="p">R$ 99,00</span></li>
+<li class="it"><span class="n">Barba</span><span class="d"></span><span class="p">R$ 89,00</span></li>
+    </ul>
+  </section>
+
+  <section id="capilar">
+    <h2>Capilar</h2>
+    
+    <ul class="list">
+<li class="it"><span class="n">Microagulhamento capilar</span><span class="d"></span><span class="p">R$ 349,00</span></li>
+<li class="it"><span class="n">LEDterapia capilar</span><span class="d"></span><span class="p">R$ 89,00</span></li>
+<li class="it"><span class="n">Intradermoterapia capilar</span><span class="d"></span><span class="p">R$ 249,00</span></li>
+<li class="it"><span class="n">Higienização do couro cabeludo</span><span class="d"></span><span class="p">R$ 129,00</span></li>
+    </ul>
+  </section>
+
+  <section id="outros">
+    <h2>Outros cuidados</h2>
+    
+    <ul class="list">
+<li class="it"><span class="n">Clareamento estético de axilas</span><span class="d"></span><span class="p">R$ 139,00</span></li>
+<li class="it"><span class="n">Clareamento estético de virilha</span><span class="d"></span><span class="p">R$ 219,00</span></li>
+<li class="it"><span class="n">Tratamento estético de colo e pescoço</span><span class="d"></span><span class="p">R$ 219,00</span></li>
+<li class="it"><span class="n">Rejuvenescimento das mãos</span><span class="d"></span><span class="p">R$ 189,00</span></li>
+    </ul>
+  </section>
+
+  <section id="combos">
+    <h2>Combos</h2>
+    <p class="note">Procedimentos que combinam entre si, feitos juntos, com valor menor que separados. Combos não somam com promoções ou cupons.</p>
+    <h3 class="sub">Faciais</h3>
+    <div class="grid"><article class="card"><h4>Glow Premium</h4><p class="inc">Limpeza de pele premium + LEDterapia facial</p><p class="price">R$ 219,00</p><p class="save">Separado: R$ 258,00 · economia de R$ 39,00</p></article>
+<article class="card"><h4>Glass Skin</h4><p class="inc">Limpeza de pele premium + Dermaplaning</p><p class="price">R$ 299,00</p><p class="save">Separado: R$ 358,00 · economia de R$ 59,00</p></article>
+<article class="card"><h4>Skin Renewal</h4><p class="inc">Limpeza de pele premium + Peeling de diamante</p><p class="price">R$ 219,00</p><p class="save">Separado: R$ 268,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Glow Deluxe</h4><p class="inc">Limpeza de pele premium + Peeling de diamante + LEDterapia facial</p><p class="price">R$ 279,00</p><p class="save">Separado: R$ 347,00 · economia de R$ 68,00</p></article>
+<article class="card"><h4>Collagen Skin</h4><p class="inc">Microagulhamento facial + LEDterapia facial</p><p class="price">R$ 429,00</p><p class="save">Separado: R$ 478,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Facial Detox</h4><p class="inc">Limpeza de pele premium + Drenagem linfática facial</p><p class="price">R$ 249,00</p><p class="save">Separado: R$ 298,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Skin Rejuvenation</h4><p class="inc">Radiofrequência facial + LEDterapia facial</p><p class="price">R$ 189,00</p><p class="save">Separado: R$ 228,00 · economia de R$ 39,00</p></article>
+<article class="card"><h4>Pele Renovada</h4><p class="inc">Peeling enzimático + LEDterapia facial</p><p class="price">R$ 189,00</p><p class="save">Separado: R$ 228,00 · economia de R$ 39,00</p></article></div>
+    <h3 class="sub">Injetáveis</h3>
+    <p class="note">Precisam da avaliação de harmonização antes.</p>
+    <div class="grid"><article class="card"><h4>Beauty Face</h4><p class="inc">Toxina botulínica – terço superior + Preenchimento 1 ml</p><p class="price">R$ 1.199,00</p><p class="save">Separado: R$ 1.348,00 · economia de R$ 149,00</p></article>
+<article class="card"><h4>Beauty Contour</h4><p class="inc">2× Preenchimento 1 ml</p><p class="price">R$ 899,00</p><p class="save">Separado: R$ 998,00 · economia de R$ 99,00</p></article>
+<article class="card"><h4>Beauty Contour Plus</h4><p class="inc">3× Preenchimento 1 ml</p><p class="price">R$ 1.299,00</p><p class="save">Separado: R$ 1.497,00 · economia de R$ 198,00</p></article>
+<article class="card"><h4>Beauty Lips &amp; Smile</h4><p class="inc">Preenchimento labial – 1 ml + Toxina botulínica – sorriso gengival</p><p class="price">R$ 799,00</p><p class="save">Separado: R$ 898,00 · economia de R$ 99,00</p></article>
+<article class="card"><h4>Beauty Lift</h4><p class="inc">Toxina botulínica – terço superior + Sculptra</p><p class="price">R$ 2.399,00</p><p class="save">Separado: R$ 2.648,00 · economia de R$ 249,00</p></article>
+<article class="card"><h4>Beauty Lift Radiesse</h4><p class="inc">Toxina botulínica – terço superior + Radiesse</p><p class="price">R$ 2.199,00</p><p class="save">Separado: R$ 2.448,00 · economia de R$ 249,00</p></article>
+<article class="card"><h4>Beauty Collagen</h4><p class="inc">Sculptra + Skinbooster</p><p class="price">R$ 2.299,00</p><p class="save">Separado: R$ 2.498,00 · economia de R$ 199,00</p></article>
+<article class="card"><h4>Beauty Full Face</h4><p class="inc">Toxina botulínica – full face + 2× Preenchimento 1 ml</p><p class="price">R$ 2.199,00</p><p class="save">Separado: R$ 2.497,00 · economia de R$ 298,00</p></article></div>
+    <h3 class="sub">Corpo, laser, capilar e outros</h3>
+    <div class="grid"><article class="card"><h4>Cryo Shape</h4><p class="inc">Criolipólise – Criodermis 2.0 + Drenagem linfática corporal</p><p class="price">R$ 399,00</p><p class="save">Separado: R$ 478,00 · economia de R$ 79,00</p></article>
+<article class="card"><h4>Body Shape</h4><p class="inc">Massagem modeladora + Ultracavitação</p><p class="price">R$ 279,00</p><p class="save">Separado: R$ 328,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Body Firm</h4><p class="inc">Radiofrequência corporal + Corrente russa</p><p class="price">R$ 199,00</p><p class="save">Separado: R$ 248,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Body Detox</h4><p class="inc">Drenagem linfática corporal + Manta térmica</p><p class="price">R$ 229,00</p><p class="save">Separado: R$ 268,00 · economia de R$ 39,00</p></article>
+<article class="card"><h4>Body Sculpt</h4><p class="inc">Massagem modeladora + Ultrassom estético</p><p class="price">R$ 259,00</p><p class="save">Separado: R$ 308,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Body Relax</h4><p class="inc">Massagem relaxante + Esfoliação corporal</p><p class="price">R$ 229,00</p><p class="save">Separado: R$ 278,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Body Relax Premium</h4><p class="inc">Massagem com pedras quentes + Esfoliação corporal</p><p class="price">R$ 239,00</p><p class="save">Separado: R$ 278,00 · economia de R$ 39,00</p></article>
+<article class="card"><h4>Body Smooth</h4><p class="inc">Endermoterapia + Massagem modeladora</p><p class="price">R$ 259,00</p><p class="save">Separado: R$ 308,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Body Contour</h4><p class="inc">Ultracavitação + Radiofrequência corporal + Massagem modeladora</p><p class="price">R$ 379,00</p><p class="save">Separado: R$ 477,00 · economia de R$ 98,00</p></article>
+<article class="card"><h4>Laser Essencial</h4><p class="inc">laser: axilas + laser: buço</p><p class="price">R$ 69,00</p><p class="save">Separado: R$ 78,00 · economia de R$ 9,00</p></article>
+<article class="card"><h4>Laser Intimate</h4><p class="inc">laser: axilas + laser: virilha simples</p><p class="price">R$ 99,00</p><p class="save">Separado: R$ 118,00 · economia de R$ 19,00</p></article>
+<article class="card"><h4>Laser Intimate Plus</h4><p class="inc">laser: axilas + laser: virilha completa + laser: região perianal</p><p class="price">R$ 150,00</p><p class="save">Separado: R$ 207,00 · economia de R$ 57,00</p></article>
+<article class="card"><h4>Laser Face</h4><p class="inc">laser: buço + laser: queixo</p><p class="price">R$ 59,00</p><p class="save">Separado: R$ 68,00 · economia de R$ 9,00</p></article>
+<article class="card"><h4>Laser Legs</h4><p class="inc">laser: pernas completas + laser: axilas</p><p class="price">R$ 189,00</p><p class="save">Separado: R$ 218,00 · economia de R$ 29,00</p></article>
+<article class="card"><h4>Laser Premium</h4><p class="inc">laser: pernas completas + laser: axilas + laser: virilha completa + laser: região perianal</p><p class="price">R$ 299,00</p><p class="save">Separado: R$ 376,00 · economia de R$ 77,00</p></article>
+<article class="card"><h4>Laser Basic Body</h4><p class="inc">laser: meia perna + laser: axilas + laser: virilha completa</p><p class="price">R$ 219,00</p><p class="save">Separado: R$ 257,00 · economia de R$ 38,00</p></article>
+<article class="card"><h4>Laser Masculino</h4><p class="inc">laser: tórax + laser: abdômen</p><p class="price">R$ 179,00</p><p class="save">Separado: R$ 208,00 · economia de R$ 29,00</p></article>
+<article class="card"><h4>Laser Masculino Plus</h4><p class="inc">laser: tórax + laser: abdômen + laser: costas</p><p class="price">R$ 299,00</p><p class="save">Separado: R$ 357,00 · economia de R$ 58,00</p></article>
+<article class="card"><h4>Laser Summer</h4><p class="inc">laser: pernas completas + laser: virilha completa</p><p class="price">R$ 229,00</p><p class="save">Separado: R$ 278,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Hair Care</h4><p class="inc">Higienização do couro cabeludo + LEDterapia capilar</p><p class="price">R$ 179,00</p><p class="save">Separado: R$ 218,00 · economia de R$ 39,00</p></article>
+<article class="card"><h4>Hair Renewal</h4><p class="inc">Microagulhamento capilar + LEDterapia capilar</p><p class="price">R$ 389,00</p><p class="save">Separado: R$ 438,00 · economia de R$ 49,00</p></article>
+<article class="card"><h4>Hair Advanced</h4><p class="inc">Intradermoterapia capilar + LEDterapia capilar</p><p class="price">R$ 299,00</p><p class="save">Separado: R$ 338,00 · economia de R$ 39,00</p></article>
+<article class="card"><h4>Beauty Intimate</h4><p class="inc">Clareamento estético de axilas + Clareamento estético de virilha</p><p class="price">R$ 299,00</p><p class="save">Separado: R$ 358,00 · economia de R$ 59,00</p></article>
+<article class="card"><h4>Beauty Age</h4><p class="inc">Tratamento estético de colo e pescoço + Rejuvenescimento das mãos</p><p class="price">R$ 349,00</p><p class="save">Separado: R$ 408,00 · economia de R$ 59,00</p></article></div>
+  </section>
+
+  <section id="pacotes">
+    <h2>Pacotes</h2>
+    <p class="note">Para quem já sabe que vai fazer várias sessões. A quantidade ideal é confirmada com a Andréia.</p>
+    <ul class="list">
+<li class="it"><span class="n">Limpeza de pele premium — 3 sessões<small>economia de R$ 58,00</small></span><span class="d"></span><span class="p">R$ 479,00</span></li>
+<li class="it"><span class="n">Limpeza de pele premium — 6 sessões<small>economia de R$ 175,00</small></span><span class="d"></span><span class="p">R$ 899,00</span></li>
+<li class="it"><span class="n">Microagulhamento facial — 3 sessões<small>economia de R$ 148,00</small></span><span class="d"></span><span class="p">R$ 1.049,00</span></li>
+<li class="it"><span class="n">Peeling químico — 3 sessões<small>economia de R$ 98,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">Peeling de diamante — 5 sessões<small>economia de R$ 66,00</small></span><span class="d"></span><span class="p">R$ 379,00</span></li>
+<li class="it"><span class="n">Peeling enzimático — 3 sessões<small>economia de R$ 48,00</small></span><span class="d"></span><span class="p">R$ 399,00</span></li>
+<li class="it"><span class="n">Dermaplaning — 3 sessões<small>economia de R$ 58,00</small></span><span class="d"></span><span class="p">R$ 479,00</span></li>
+<li class="it"><span class="n">Radiofrequência facial — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">LEDterapia facial — 5 sessões<small>economia de R$ 46,00</small></span><span class="d"></span><span class="p">R$ 349,00</span></li>
+<li class="it"><span class="n">Tratamento para acne — 5 sessões<small>economia de R$ 146,00</small></span><span class="d"></span><span class="p">R$ 749,00</span></li>
+<li class="it"><span class="n">Tratamento para melasma — 3 sessões<small>economia de R$ 98,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">Tratamento para rejuvenescimento — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">Tratamento para poros dilatados — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">Drenagem linfática corporal — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 799,00</span></li>
+<li class="it"><span class="n">Drenagem linfática corporal — 10 sessões<small>economia de R$ 391,00</small></span><span class="d"></span><span class="p">R$ 1.399,00</span></li>
+<li class="it"><span class="n">Massagem modeladora — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 799,00</span></li>
+<li class="it"><span class="n">Massagem modeladora — 10 sessões<small>economia de R$ 391,00</small></span><span class="d"></span><span class="p">R$ 1.399,00</span></li>
+<li class="it"><span class="n">Massagem relaxante — 4 sessões<small>economia de R$ 87,00</small></span><span class="d"></span><span class="p">R$ 629,00</span></li>
+<li class="it"><span class="n">Massagem relaxante — 8 sessões<small>economia de R$ 233,00</small></span><span class="d"></span><span class="p">R$ 1.199,00</span></li>
+<li class="it"><span class="n">Massagem com pedras quentes — 4 sessões<small>economia de R$ 87,00</small></span><span class="d"></span><span class="p">R$ 629,00</span></li>
+<li class="it"><span class="n">Radiofrequência corporal — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">Radiofrequência corporal — 10 sessões<small>economia de R$ 291,00</small></span><span class="d"></span><span class="p">R$ 1.199,00</span></li>
+<li class="it"><span class="n">Ultrassom estético — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 549,00</span></li>
+<li class="it"><span class="n">Ultracavitação — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">Endermoterapia — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 549,00</span></li>
+<li class="it"><span class="n">Corrente russa — 10 sessões<small>economia de R$ 191,00</small></span><span class="d"></span><span class="p">R$ 799,00</span></li>
+<li class="it"><span class="n">Tratamento para gordura localizada — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 799,00</span></li>
+<li class="it"><span class="n">Tratamento para gordura localizada — 10 sessões<small>economia de R$ 391,00</small></span><span class="d"></span><span class="p">R$ 1.399,00</span></li>
+<li class="it"><span class="n">Tratamento para celulite — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 799,00</span></li>
+<li class="it"><span class="n">Tratamento para celulite — 10 sessões<small>economia de R$ 391,00</small></span><span class="d"></span><span class="p">R$ 1.399,00</span></li>
+<li class="it"><span class="n">Tratamento para flacidez corporal — 5 sessões<small>economia de R$ 96,00</small></span><span class="d"></span><span class="p">R$ 799,00</span></li>
+<li class="it"><span class="n">Tratamento para estrias — 3 sessões<small>economia de R$ 98,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">Criodermis 2.0 — 2 sessões<small>economia de R$ 49,00</small></span><span class="d"></span><span class="p">R$ 549,00</span></li>
+<li class="it"><span class="n">Criodermis 2.0 — 3 sessões<small>economia de R$ 98,00</small></span><span class="d"></span><span class="p">R$ 799,00</span></li>
+<li class="it"><span class="n">Criodermis 2.0 — 4 sessões<small>economia de R$ 197,00</small></span><span class="d"></span><span class="p">R$ 999,00</span></li>
+<li class="it"><span class="n">Depilação a laser – axilas — 10 sessões<small>economia de R$ 91,00</small></span><span class="d"></span><span class="p">R$ 399,00</span></li>
+<li class="it"><span class="n">Depilação a laser – virilha completa — 10 sessões<small>economia de R$ 191,00</small></span><span class="d"></span><span class="p">R$ 899,00</span></li>
+<li class="it"><span class="n">Depilação a laser – pernas completas — 10 sessões<small>economia de R$ 291,00</small></span><span class="d"></span><span class="p">R$ 1.399,00</span></li>
+<li class="it"><span class="n">Depilação a laser – meia perna — 10 sessões<small>economia de R$ 191,00</small></span><span class="d"></span><span class="p">R$ 799,00</span></li>
+<li class="it"><span class="n">Depilação a laser – buço — 10 sessões<small>economia de R$ 41,00</small></span><span class="d"></span><span class="p">R$ 249,00</span></li>
+<li class="it"><span class="n">Depilação a laser – barba — 10 sessões<small>economia de R$ 141,00</small></span><span class="d"></span><span class="p">R$ 749,00</span></li>
+<li class="it"><span class="n">Laser Intimate Plus — 5 sessões<small>economia de R$ 386,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">Laser Intimate Plus — 10 sessões<small>economia de R$ 871,00</small></span><span class="d"></span><span class="p">R$ 1.199,00</span></li>
+<li class="it"><span class="n">Laser Premium — 5 sessões<small>economia de R$ 581,00</small></span><span class="d"></span><span class="p">R$ 1.299,00</span></li>
+<li class="it"><span class="n">Laser Premium — 10 sessões<small>economia de R$ 1.361,00</small></span><span class="d"></span><span class="p">R$ 2.399,00</span></li>
+<li class="it"><span class="n">Microagulhamento capilar — 3 sessões<small>economia de R$ 148,00</small></span><span class="d"></span><span class="p">R$ 899,00</span></li>
+<li class="it"><span class="n">Intradermoterapia capilar — 3 sessões<small>economia de R$ 98,00</small></span><span class="d"></span><span class="p">R$ 649,00</span></li>
+<li class="it"><span class="n">LEDterapia capilar — 5 sessões<small>economia de R$ 66,00</small></span><span class="d"></span><span class="p">R$ 379,00</span></li>
+<li class="it"><span class="n">Higienização do couro cabeludo — 3 sessões<small>economia de R$ 38,00</small></span><span class="d"></span><span class="p">R$ 349,00</span></li>
+<li class="it"><span class="n">Clareamento estético de axilas — 3 sessões<small>economia de R$ 48,00</small></span><span class="d"></span><span class="p">R$ 369,00</span></li>
+<li class="it"><span class="n">Clareamento estético de virilha — 3 sessões<small>economia de R$ 78,00</small></span><span class="d"></span><span class="p">R$ 579,00</span></li>
+<li class="it"><span class="n">Tratamento estético de colo e pescoço — 3 sessões<small>economia de R$ 78,00</small></span><span class="d"></span><span class="p">R$ 579,00</span></li>
+<li class="it"><span class="n">Rejuvenescimento das mãos — 3 sessões<small>economia de R$ 68,00</small></span><span class="d"></span><span class="p">R$ 499,00</span></li>
+    </ul>
+  </section>
+
+  <section id="beauty-club">
+    <h2>Beauty Club · assinatura mensal</h2>
+    <div class="club-intro">
+      <p>O Beauty Club é para quem quer se cuidar <strong>todo mês</strong>, sem precisar pensar nisso. Você escolhe um plano, paga uma mensalidade fixa e já tem as sessões do mês garantidas, por um valor menor do que pagaria avulso.</p>
+      <ol class="steps">
+        <li><span><strong>Escolha o plano</strong> e chame a gente no WhatsApp. A assinatura é feita com a Andréia.</span></li>
+        <li><span><strong>Pague a mensalidade</strong> no início de cada mês, na clínica: Pix, dinheiro ou cartão. Não há cobrança automática no seu cartão.</span></li>
+        <li><span><strong>Com a mensalidade paga, as sessões do mês ficam liberadas.</strong> É só agendar pelo WhatsApp, no dia e horário que preferir.</span></li>
+        <li><span><strong>As sessões são do mês da mensalidade.</strong> Assim sua rotina de cuidados fica sempre em dia.</span></li>
+        <li><span><strong>Quer mudar?</strong> A troca de plano vale a partir do mês seguinte. Para pausar ou cancelar, é só falar com a Andréia.</span></li>
+      </ol>
+    </div>
+    <div class="plans">
+<article class="plan">
+  <p class="ptag">Para manter a pele em dia</p>
+  <h4>Beauty Club Essential</h4>
+  <p class="pp">R$ 149,00<span>/mês</span></p>
+  <ul><li>1× Limpeza de pele premium</li></ul>
+  <p class="save">Avulso: R$ 179,00 por mês · você economiza R$ 30,00</p>
+  <a class="btn ghost" href="https://wa.me/5521970569987?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Beauty%20Club%20Essential." target="_blank" rel="noopener">Quero o Essential</a>
+</article>
+<article class="plan hi">
+  <p class="ptag">Pele limpa e com viço</p>
+  <h4>Beauty Club Glow</h4>
+  <p class="pp">R$ 199,00<span>/mês</span></p>
+  <ul><li>1× Limpeza de pele premium</li><li>1× LEDterapia facial</li></ul>
+  <p class="save">Avulso: R$ 258,00 por mês · você economiza R$ 59,00</p>
+  <a class="btn ghost" href="https://wa.me/5521970569987?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Beauty%20Club%20Glow." target="_blank" rel="noopener">Quero o Glow</a>
+</article>
+<article class="plan">
+  <p class="ptag">Rosto e corpo</p>
+  <h4>Beauty Club Gold</h4>
+  <p class="pp">R$ 449,00<span>/mês</span></p>
+  <ul><li>1× Limpeza de pele premium</li><li>2× Drenagem linfática corporal</li></ul>
+  <p class="save">Avulso: R$ 537,00 por mês · você economiza R$ 88,00</p>
+  <a class="btn ghost" href="https://wa.me/5521970569987?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Beauty%20Club%20Gold." target="_blank" rel="noopener">Quero o Gold</a>
+</article>
+<article class="plan">
+  <p class="ptag">Cuidado com o corpo toda semana</p>
+  <h4>Beauty Club Body</h4>
+  <p class="pp">R$ 599,00<span>/mês</span></p>
+  <ul><li>4 sessões à sua escolha entre drenagem linfática corporal e massagem modeladora</li></ul>
+  <p class="save">Avulso: R$ 716,00 por mês · você economiza R$ 117,00</p>
+  <a class="btn ghost" href="https://wa.me/5521970569987?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Beauty%20Club%20Body." target="_blank" rel="noopener">Quero o Body</a>
+</article>
+<article class="plan">
+  <p class="ptag">O cuidado completo</p>
+  <h4>Beauty Club Diamond</h4>
+  <p class="pp">R$ 799,00<span>/mês</span></p>
+  <ul><li>1× Limpeza de pele premium</li><li>4× Drenagem linfática corporal</li><li>1× LEDterapia facial</li></ul>
+  <p class="save">Avulso: R$ 974,00 por mês · você economiza R$ 175,00</p>
+  <a class="btn ghost" href="https://wa.me/5521970569987?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Beauty%20Club%20Diamond." target="_blank" rel="noopener">Quero o Diamond</a>
+</article>
+    </div>
+    <div class="faq">
+      <details><summary>Qual a diferença entre o Beauty Club e um pacote?</summary><p>O pacote é uma compra única de várias sessões de um tratamento. O Beauty Club é uma mensalidade: todo mês você tem as sessões do seu plano, para manter os cuidados em dia.</p></details>
+      <details><summary>No plano Body, como funciona a escolha?</summary><p>São 4 sessões por mês, e você combina como quiser entre drenagem linfática corporal e massagem modeladora (por exemplo, 2 de cada).</p></details>
+      <details><summary>Posso usar a promoção junto com o plano?</summary><p>Não. Promoções, cupons e combos não se somam ao Beauty Club.</p></details>
+      <details><summary>Como faço para assinar?</summary><p>Chame no WhatsApp e diga qual plano te interessou. A Andréia confirma tudo com você antes de começar.</p></details>
+    </div>
+  </section>
+
+  <section id="pagamento">
+    <h2>Formas de pagamento</h2>
+    <div class="pay">
+      <p>Pix, dinheiro, débito e crédito à vista: <strong>valor da tabela</strong>.</p>
+      <p>Cartão de crédito em <strong>até 12x</strong>. No parcelado, o acréscimo da maquininha é repassado; pergunte no WhatsApp que a gente simula as parcelas para você.</p>
+      <p>O pagamento é feito na clínica, no dia do atendimento.</p>
+    </div>
+  </section>
+
+  <p class="foot">Valores sujeitos a alteração. Atualizado em 02/12/2026.<br>Nova Iguaçu · RJ</p>
+</main>
+<a class="btn float" href="https://wa.me/5521970569987?text=Ol%C3%A1!%20Vi%20o%20menu%20de%20servi%C3%A7os%20no%20site%20e%20quero%20agendar." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+<script>
+const links=[...document.querySelectorAll('.tabs a')];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));const a=links.find(l=>l.classList.contains('on'));a&&a.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-130px 0px -60% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
