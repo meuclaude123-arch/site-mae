@@ -36,10 +36,13 @@
       });
     });
     var h = location.hash.slice(1);
-    if (h && chips.some(function (b) { return b.getAttribute("data-f") === h; })) f = h;
+    var fromHash = !!h && chips.some(function (b) { return b.getAttribute("data-f") === h; });
+    if (fromHash) f = h;
     var p = new URLSearchParams(location.search).get("q");
     if (p) q.value = p;
     apply();
+    // vindo da página inicial (categoria ou busca): leva direto à lista
+    if (fromHash || p) root.scrollIntoView({ block: "start" });
   });
   // Origem da conversa: ?ref=CODIGO (link rastreável do sistema) troca o código #SITE das mensagens prontas.
   var R = /^[A-Za-z0-9]{3,12}$/, ref = new URLSearchParams(location.search).get("ref");
