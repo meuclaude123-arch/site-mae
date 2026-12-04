@@ -359,18 +359,13 @@ button{font-family:inherit;cursor:pointer}
   .about,.faq,.contact,.footer{padding-left:64px;padding-right:64px}
 }
 
-/* ── abertura, avaliações, Beauty Creators e barra do WhatsApp (dez/2026) ── */
+/* ── abertura, avaliações e barra do WhatsApp (dez/2026) ── */
 .hero-h1{font-family:'Cormorant Garamond',serif;font-size:2.35rem;font-weight:600;color:#fff;line-height:1.06;margin-bottom:12px}
 .hero-h1 em{font-weight:500;background:var(--gg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hero-lead{font-size:.92rem;line-height:1.7;color:rgba(255,255,255,.78);margin-bottom:16px;max-width:520px}
 .hero-btns{flex-direction:column}
 .reviews{padding:56px 22px;background:var(--bg);text-align:center}
 .reviews .btns{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:6px auto 0}
-.bc-teaser{padding:56px 22px;background:linear-gradient(150deg,#F3E6DC,#FBF5EF 60%,#EFDCCD);text-align:center}
-.bc-teaser .muted{max-width:520px;margin-inline:auto}
-.bc-teaser .btn{margin-top:22px;min-width:240px}
-.bc-photo{max-width:260px;margin:0 auto 26px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(101,84,71,.18)}
-.bc-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .menu{justify-content:flex-start;padding:70px 0 30px;overflow-y:auto}
 .menu a{font-size:1.7rem;padding:8px 0}
 @media(max-width:767px){
@@ -389,10 +384,6 @@ button{font-family:inherit;cursor:pointer}
   .hero-loc{color:var(--muted)}
   .hero-btns{flex-direction:row}
   .reviews{padding:80px 48px}
-  .bc-teaser{padding:80px 48px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,520px);justify-content:center;align-items:center;gap:56px;text-align:left}
-  .bc-teaser .bc-photo{margin:0}
-  .bc-teaser .rule.c{margin-left:0}
-  .bc-teaser .muted{margin-inline:0}
   .reviews .btns{flex-direction:row;max-width:none;justify-content:center}
 }
 </style>
@@ -407,7 +398,6 @@ button{font-family:inherit;cursor:pointer}
     <a href="/tratamentos/#protocolos">Protocolos</a>
     <a href="#sobre">Sobre</a>
     <a href="#espaco" data-espaco hidden>Espaço</a>
-    <a href="/beauty-creators/">Beauty Creators</a>
     <a href="#faq">Dúvidas</a>
     <a href="https://wa.me/5521970569987?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20atendimento.%0A%0A%23SITE" class="nb btn" target="_blank" rel="noopener" style="min-height:auto;padding:9px 22px">Agendar</a>
   </nav>
@@ -425,7 +415,6 @@ button{font-family:inherit;cursor:pointer}
   <a href="#resultados"  onclick="closeMenu()">Resultados</a>
   <a href="#sobre"       onclick="closeMenu()">Sobre</a>
   <a href="#espaco" data-espaco hidden onclick="closeMenu()">Nosso espaço</a>
-  <a href="/beauty-creators/" onclick="closeMenu()">Beauty Creators</a>
   <a href="#faq"         onclick="closeMenu()">Dúvidas</a>
   <a href="#contato"     onclick="closeMenu()">Contato</a>
   <a href="https://wa.me/5521970569987?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20atendimento.%0A%0A%23SITE" class="menu-wpp" target="_blank" rel="noopener" onclick="closeMenu()">Agendar no WhatsApp</a>
@@ -639,19 +628,6 @@ button{font-family:inherit;cursor:pointer}
 <!-- /gen:espaco -->
 
 
-<!-- ══ BEAUTY CREATORS ════════════════════════ -->
-<section class="bc-teaser" id="beauty-creators">
-  <div class="bc-photo rv"><img src="creators-fundadora-640.webp" alt="Criadora de conteúdo fazendo uma selfie em frente ao logo da Andréia Cezar Estética Avançada" width="640" height="800" loading="lazy" decoding="async"></div>
-  <div class="rv">
-    <span class="script">Beauty Creators</span>
-    <h2 class="h2">Sua beleza inspira.<br><em>Sua influência recompensa.</em></h2>
-    <div class="rule c"><div class="rule-d"></div></div>
-    <p class="muted">Conheça nossa comunidade de criadoras de conteúdo e descubra novas oportunidades de parceria.</p>
-    <a class="btn btn-g" href="/beauty-creators/">Conhecer o programa</a>
-  </div>
-</section>
-
-
 <!-- gen:faq -->
 <section class="faq" id="faq">
 <div class="faq-inner">
@@ -757,7 +733,6 @@ button{font-family:inherit;cursor:pointer}
           <a href="#sobre">Sobre</a>
           <a href="/menu/">Menu de serviços</a>
           <a href="#espaco" data-espaco hidden>Nosso espaço</a>
-          <a href="/beauty-creators/">Beauty Creators</a>
           <a href="#faq">Dúvidas</a>
           <a href="#contato">Agendar</a>
           <a href="privacidade.html">Privacidade</a>
