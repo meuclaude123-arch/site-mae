@@ -382,6 +382,38 @@
   const started = Date.now();
   let key = store.get("bc_key"); if (!key) { key = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, ""); store.set("bc_key", key); }
   form.addEventListener("focusin", () => step("inicio"), { once: true });
+
+  // ---- leitura da página (contagem agregada, uma vez por sessão; ninguém é identificado):
+  // até onde rolou, seções que apareceram, tempo com a página aberta, cliques e campos preenchidos.
+  let maxPct = 0;
+  addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const p = h > 0 ? Math.round((scrollY / h) * 100) : 100;
+    if (p <= maxPct) return;
+    maxPct = p;
+    [25, 50, 75, 100].forEach((m) => { if (p >= m - 2) step("rolagem_" + m); });
+  }, { passive: true });
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { step("secao_" + x.target.id); seen.unobserve(x.target); } }), { rootMargin: "0px 0px -40% 0px" });
+    document.querySelectorAll("section[id]").forEach((el) => seen.observe(el));
+  }
+  let shown = 0;
+  setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    shown += 5;
+    [30, 60, 120].forEach((t) => { if (shown >= t) step("tempo_" + t + "s"); });
+  }, 5000);
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a) return;
+    if (a.getAttribute("href") === "#inscricao") step("clique_inscrever");
+    else if (a.href.indexOf("https://wa.me/") === 0) step("clique_whatsapp");
+  });
+  const FIELDS = { "f-name": "nome", "f-phone": "whatsapp", "f-ig": "instagram", "f-city": "cidade", "f-fol": "seguidores", "f-tt": "tiktok", "f-mail": "email", "f-about": "sobre", "f-priv": "privacidade" };
+  Object.keys(FIELDS).forEach((id) => {
+    const el = $(id);
+    if (el) el.addEventListener("change", () => { if (el.type === "checkbox" ? el.checked : el.value.trim()) step("campo_" + FIELDS[id]); });
+  });
   const digits = (s) => s.replace(/\D/g, "");
   $("f-phone").addEventListener("input", (e) => {
     let d = digits(e.target.value).replace(/^55(?=\d{10,11}$)/, "").slice(0, 11);
@@ -406,7 +438,8 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     err.hidden = true;
-    if (!validate()) return;
+    step("tentativa");
+    if (!validate()) { step("erro_validacao"); return; }
     const d = {
       name: $("f-name").value.trim(), phone: $("f-phone").value.trim(), instagram: handle($("f-ig").value), tiktok: handle($("f-tt").value),
       email: $("f-mail").value.trim(), city: $("f-city").value.trim(), followers: $("f-fol").value, about: $("f-about").value.trim(),
@@ -426,7 +459,7 @@
       if (!res) await new Promise((ok) => setTimeout(ok, 800 * (i + 1)));
     }
     send.disabled = false; send.textContent = "Enviar minha candidatura";
-    if (!res.ok) { showErr(res.msg + (res.net ? " Tente de novo em instantes." : ""), res.net ? d : null); return; }
+    if (!res.ok) { step("erro_envio"); showErr(res.msg + (res.net ? " Tente de novo em instantes." : ""), res.net ? d : null); return; }
     step("envio");
     try { localStorage.removeItem("bc_key"); } catch {}
     if (PIXEL && window.fbq) fbq("track", "Lead", {}, { eventID: key });
