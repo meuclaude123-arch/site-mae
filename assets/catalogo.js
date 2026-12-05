@@ -50,5 +50,11 @@
     if (ref && R.test(ref)) sessionStorage.setItem("acz_ref", ref.toUpperCase());
     ref = sessionStorage.getItem("acz_ref");
   } catch { ref = ref && R.test(ref) ? ref.toUpperCase() : null; }
+  // Barra fixa do WhatsApp: só aparece quando o botão principal da página sai da tela (não duplica no topo).
+  var bar = document.querySelector(".wa-bar"), main = document.querySelector(".p-intro .ctas");
+  if (bar && main && "IntersectionObserver" in window) {
+    bar.classList.add("off");
+    new IntersectionObserver(function (es) { bar.classList.toggle("off", es[0].isIntersecting || es[0].boundingClientRect.top > 0); }).observe(main);
+  }
   if (ref) document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) { a.href = a.href.replace("%23SITE", "%23" + ref); });
 })();
