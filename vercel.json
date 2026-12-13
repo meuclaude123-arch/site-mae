@@ -11,6 +11,16 @@
       "permanent": true
     },
     {
+      "source": "/tratamentos/limpeza-de-pele-premium",
+      "destination": "/limpeza-de-pele-em-nova-iguacu/",
+      "permanent": true
+    },
+    {
+      "source": "/tratamentos/limpeza-de-pele-premium/",
+      "destination": "/limpeza-de-pele-em-nova-iguacu/",
+      "permanent": true
+    },
+    {
       "source": "/beauty-partners",
       "destination": "/beauty-creators/",
       "permanent": true
