@@ -70,24 +70,25 @@
     window.dataLayer.push({ event: "whatsapp_click", pagina: location.pathname, texto_link: t.slice(0, 100) });
   });
   var KEY = "acz_ck", choice = null;
-  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  try { choice = localStorage.getItem(KEY); } catch { /* sem localStorage */ }
   if (choice === "sim" || choice === "nao" || document.getElementById("ck")) return;
   var st = document.createElement("style");
-  st.textContent = ".acz-ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:150;max-width:540px;margin-inline:auto;background:#fff;color:#241E1B;border:1px solid rgba(101,84,71,.2);padding:16px 18px;box-shadow:0 18px 40px rgba(36,30,27,.2);font:14px/1.5 Jost,system-ui,sans-serif;text-align:left;transition:bottom .25s}" +
-    ".acz-ck p{margin:0 0 12px}.acz-ck a{color:inherit;text-decoration:underline}.acz-ck div{display:flex;gap:8px;justify-content:flex-end}" +
-    ".acz-ck button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #241E1B;border-radius:2px;background:#241E1B;color:#FAF9F6;font:500 11.5px/1.35 Jost,system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer}" +
+  // Faixa fina e compacta (13/12/2026): texto curto e os dois botões na mesma linha, sem cobrir os botões da página.
+  st.textContent = ".acz-ck{position:fixed;left:8px;right:8px;bottom:8px;z-index:150;max-width:640px;margin-inline:auto;display:flex;align-items:center;gap:10px;background:#fff;color:#241E1B;border:1px solid rgba(101,84,71,.2);padding:6px 8px 6px 12px;box-shadow:0 8px 24px rgba(36,30,27,.16);font:12.5px/1.35 Jost,system-ui,sans-serif;text-align:left;transition:bottom .25s}" +
+    ".acz-ck p{margin:0;flex:1;min-width:0}.acz-ck a{color:inherit;text-decoration:underline}.acz-ck div{display:flex;gap:6px;flex:none}" +
+    ".acz-ck button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border:1px solid #241E1B;border-radius:2px;background:#241E1B;color:#FAF9F6;font:500 10.5px/1.2 Jost,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}" +
     ".acz-ck button.line{background:transparent;color:#241E1B}.acz-ck button:focus-visible{outline:2px solid #8A7150;outline-offset:3px}";
   document.head.appendChild(st);
   var ck = document.createElement("div");
   ck.className = "acz-ck"; ck.id = "ck"; ck.setAttribute("role", "region"); ck.setAttribute("aria-label", "Cookies");
-  ck.innerHTML = '<p>Usamos cookies do Google para medir os resultados dos nossos anúncios e mostrar publicidade mais relevante. Você escolhe. <a href="/privacidade.html#cookies">Saiba mais</a></p>' +
+  ck.innerHTML = '<p>Usamos cookies do Google para medir nossos anúncios. <a href="/privacidade.html#cookies">Saiba mais</a></p>' +
     '<div><button type="button" class="line" data-ck="nao">Recusar</button><button type="button" data-ck="sim">Aceitar</button></div>';
   document.body.appendChild(ck);
   ck.addEventListener("click", function (e) {
     var b = e.target.closest("[data-ck]");
     if (!b) return;
     var v = b.getAttribute("data-ck");
-    try { localStorage.setItem(KEY, v); } catch (err) {}
+    try { localStorage.setItem(KEY, v); } catch { /* sem localStorage */ }
     if (v === "sim") gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" });
     ck.remove();
     window.removeEventListener("scroll", tick); window.removeEventListener("resize", tick);
@@ -104,7 +105,7 @@
       if (r.right < c.left || r.left > c.right) continue;
       off = Math.max(off, (parseFloat(cs.bottom) || 0) + el.offsetHeight);
     }
-    ck.style.bottom = (off ? off + 10 : 12) + "px";
+    ck.style.bottom = (off ? off + 6 : 8) + "px";
   }
   var raf = 0;
   function tick() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; place(); }); }
