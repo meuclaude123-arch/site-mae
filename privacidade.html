@@ -175,6 +175,8 @@ footer a{color:rgba(255,255,255,.5)}
     if (!a) return;
     var t = (a.textContent || "").replace(/\s+/g, " ").trim() || a.getAttribute("aria-label") || "";
     window.dataLayer.push({ event: "whatsapp_click", pagina: location.pathname, texto_link: t.slice(0, 100) });
+    // Conversão "Clique no WhatsApp" no Google Ads (o Consent Mode do <head> continua valendo)
+    (window.gtag || function () { window.dataLayer.push(arguments); })("event", "conversion", { send_to: "AW-18632773808/Rev8CLOi58sdELCh5rRF" });
   });
   var KEY = "acz_ck", choice = null;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
