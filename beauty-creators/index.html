@@ -2,6 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag: consentimento negado por padrão (LGPD, Consent Mode v2); o "Aceitar" fica guardado no navegador -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update: 500 });
+  try { if (localStorage.getItem('acz_ck') === 'sim') gtag('consent', 'update', { ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted' }); } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJ3GTF7K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Beauty Creators · Andréia Cezar Estética Avançada · Nova Iguaçu</title>
 <meta name="description" content="Comunidade de criadoras de conteúdo de Nova Iguaçu e região: tratamento de boas-vindas, 15% em dinheiro ou 25% em créditos nas indicações e recompensas nos retornos. Inscrição gratuita.">
@@ -288,7 +302,7 @@
   </div>
 </footer>
 <div class="sticky" id="sticky"><a class="btn" href="#inscricao" data-cta="fixo">Quero fazer parte<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>Usamos cookies da Meta para medir os resultados dos nossos anúncios. Seu nome e seu telefone não são enviados. <a href="/privacidade.html">Saiba mais</a></p><div><button type="button" class="btn line" id="ck-no">Agora não</button><button type="button" class="btn" id="ck-yes">Aceitar</button></div></div>
+<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>Usamos cookies do Google e da Meta para medir os resultados dos nossos anúncios e mostrar publicidade mais relevante. Seu nome e seu telefone não são enviados. <a href="/privacidade.html#cookies">Saiba mais</a></p><div><button type="button" class="btn line" id="ck-no">Recusar</button><button type="button" class="btn" id="ck-yes">Aceitar</button></div></div>
 
 <script>
 (() => {
@@ -319,18 +333,32 @@
   };
   step("visita");
 
+  // ---- Clique no WhatsApp vira evento no dataLayer (Google Ads)
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+    if (!a) return;
+    const t = (a.textContent || "").replace(/\s+/g, " ").trim() || a.getAttribute("aria-label") || "";
+    window.dataLayer.push({ event: "whatsapp_click", pagina: location.pathname, texto_link: t.slice(0, 100) });
+  });
+
   // ---- Meta Pixel: só com id configurado e só depois do "Aceitar" (LGPD; escolha guardada no navegador)
   const pixelOn = () => {
     if (window.fbq) return;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
     fbq("init", PIXEL); fbq("track", "PageView");
   };
-  if (PIXEL) {
-    const choice = store.get("bc_ck");
-    if (choice === "sim") pixelOn();
+  // ---- Aviso de cookies do site todo (Google + Meta): mesma escolha das outras páginas (localStorage "acz_ck").
+  //      O padrão "negado" do Google e a reaplicação do "Aceitar" ficam no <head>.
+  {
+    let choice = null; try { choice = localStorage.getItem("acz_ck"); } catch {}
+    if (choice === "sim") { if (PIXEL) pixelOn(); }
     else if (choice !== "nao") {
       const ck = $("ck"); ck.hidden = false;
-      const pick = (v) => { store.set("bc_ck", v); ck.hidden = true; if (v === "sim") pixelOn(); };
+      const pick = (v) => {
+        try { localStorage.setItem("acz_ck", v); } catch {}
+        ck.hidden = true;
+        if (v === "sim") { gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" }); if (PIXEL) pixelOn(); }
+      };
       $("ck-yes").addEventListener("click", () => pick("sim"));
       $("ck-no").addEventListener("click", () => pick("nao"));
     }

@@ -2,6 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag: consentimento negado por padrão (LGPD, Consent Mode v2); o "Aceitar" fica guardado no navegador -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update: 500 });
+  try { if (localStorage.getItem('acz_ck') === 'sim') gtag('consent', 'update', { ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted' }); } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJ3GTF7K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Política de Privacidade — Andréia Cezar Estética Avançada</title>
 <meta name="description" content="Política de Privacidade e tratamento de dados pessoais (LGPD) de Andréia Cezar — Estética Avançada.">
@@ -35,6 +49,8 @@ ul{margin:8px 0 0 20px}
 li+li{margin-top:6px}
 .box{background:#F7F2EB;border-left:3px solid #C99030;padding:16px 18px;margin-top:10px;font-size:.9rem}
 .box p{font-size:.9rem}
+.ckreset{font:600 .72rem/1 'Jost',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dark);background:transparent;border:1px solid #C99030;border-radius:50px;padding:12px 22px;cursor:pointer;margin-top:4px}
+.ckreset:hover{background:#F7F2EB}
 footer{background:#0F0F0F;color:rgba(255,255,255,.35);text-align:center;font-size:.66rem;padding:24px 22px;line-height:1.8}
 footer a{color:rgba(255,255,255,.5)}
 @media(min-width:768px){
@@ -54,7 +70,7 @@ footer a{color:rgba(255,255,255,.5)}
 <main>
   <h1>Política de Privacidade</h1>
   <div class="rule"></div>
-  <p class="upd">Última atualização: 5 de dezembro de 2026</p>
+  <p class="upd">Última atualização: 13 de dezembro de 2026</p>
 
   <p>Esta Política explica como <strong>Andréia Cezar — Estética Avançada</strong> trata os dados pessoais de quem visita este site e de quem entra em contato ou é atendido(a) na clínica, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD).</p>
 
@@ -67,7 +83,7 @@ footer a{color:rgba(255,255,255,.5)}
   </div>
 
   <h2>2. Dados coletados ao navegar neste site</h2>
-  <p>O site é informativo e <strong>não possui cadastro nem área de login</strong>. O único formulário é a inscrição no programa Beauty Creators (veja abaixo). Cookies de publicidade só são usados na página Beauty Creators, e apenas se você clicar em “Aceitar” (veja abaixo).</p>
+  <p>O site é informativo e <strong>não possui cadastro nem área de login</strong>. O único formulário é a inscrição no programa Beauty Creators (veja abaixo). Cookies de medição e publicidade só são usados se você clicar em “Aceitar” no aviso de cookies (veja <a href="#cookies">Cookies e publicidade</a>, abaixo).</p>
   <p>Ainda assim, alguns dados técnicos são tratados automaticamente para que a página funcione:</p>
   <ul>
     <li><strong>Hospedagem:</strong> o provedor de hospedagem (Vercel Inc.) registra dados técnicos de acesso, como endereço IP, tipo de navegador, página acessada, data e hora, para fins de segurança e funcionamento do serviço.</li>
@@ -76,11 +92,17 @@ footer a{color:rgba(255,255,255,.5)}
   </ul>
   <p>Ao clicar nos botões de WhatsApp, Instagram, Google Maps ou avaliações do Google, você é direcionado(a) a serviços de terceiros, que possuem suas próprias políticas de privacidade.</p>
 
+  <h3 id="cookies">Cookies e publicidade (Google Tag Manager e Google Ads)</h3>
+  <p>Em todas as páginas do site usamos o Google Tag Manager, ferramenta do Google que carrega as tags de medição, e o Google Ads, para medir as conversões dos nossos anúncios (por exemplo, quando alguém que chegou por um anúncio clica no botão do WhatsApp) e para exibir publicidade. Para isso, o site registra o clique nos botões do WhatsApp (a página e o texto do botão), sem o conteúdo da conversa.</p>
+  <p>Na primeira visita, mostramos um aviso com as opções “Aceitar” e “Recusar”. Enquanto você não escolher, ou se clicar em “Recusar”, os cookies de publicidade e de medição do Google ficam desativados: o Google recebe apenas sinais básicos, sem cookies, como o registro de que a página foi acessada. Se clicar em “Aceitar”, o Google pode usar cookies e identificadores do navegador para medir os resultados dos anúncios, personalizar a publicidade e gerar estatísticas. A base legal é o seu consentimento (art. 7º, I, LGPD), e a sua escolha fica guardada no seu navegador.</p>
+  <p><strong>Como recusar ou retirar o consentimento:</strong> clique em “Recusar” no aviso. Se já tiver aceitado e quiser mudar de ideia, use o botão abaixo: ele desativa os cookies de publicidade e mostra o aviso de novo. Você também pode apagar os cookies e os dados deste site nas configurações do seu navegador e ajustar a personalização de anúncios na sua conta Google (<a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Minha Central de Anúncios</a>). O tratamento feito pelo Google segue a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade dele</a>.</p>
+  <p><button type="button" class="ckreset" onclick="try{localStorage.removeItem('acz_ck')}catch(e){}gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});location.reload()">Alterar minha escolha de cookies</button></p>
+
   <h3>Inscrição no programa Beauty Creators</h3>
   <p>Quem se inscreve na página <a href="/beauty-creators/">Beauty Creators</a> nos informa nome, WhatsApp, Instagram, cidade ou bairro, faixa de seguidores e, se quiser, TikTok, e-mail e uma breve descrição do perfil. Também registramos a data da inscrição, a versão deste aviso aceita e de onde veio a visita (por exemplo, o nome da campanha ou do anúncio presente no link). Não pedimos CPF, endereço nem documentos nessa etapa.</p>
   <p>Usamos esses dados para analisar a candidatura e falar com a candidata pelo WhatsApp (procedimentos preliminares de um contrato, art. 7º, V, LGPD). O envio de novidades e convites da clínica só acontece se a candidata marcar essa opção, que é separada e pode ser revogada a qualquer momento (art. 7º, I, LGPD). Os dados ficam no sistema de gestão da clínica, com acesso restrito à equipe, e são guardados enquanto durar a análise e a eventual parceria, e depois pelo prazo necessário ao exercício regular de direitos.</p>
   <p>Para lembrar de onde veio a visita, a página guarda no seu navegador (armazenamento local, sem cookies) os parâmetros de campanha do link. A página também soma, de forma agregada e sem identificar ninguém, quantas pessoas visitaram, começaram e enviaram a inscrição.</p>
-  <p><strong>Cookies da Meta (Facebook e Instagram):</strong> se você clicar em “Aceitar” no aviso da página Beauty Creators, usamos o Pixel da Meta (Meta Platforms) para medir os resultados dos nossos anúncios: a Meta recebe o registro de que a página foi visitada e de que uma inscrição foi enviada, junto com dados técnicos do navegador e os cookies dela. Nome, WhatsApp, Instagram e demais respostas do formulário não são enviados à Meta. A base legal é o seu consentimento (art. 7º, I, LGPD). Se clicar em “Agora não”, o Pixel não é carregado. Para mudar de ideia, apague os dados de navegação deste site no seu navegador; o tratamento feito pela Meta segue a política de privacidade dela.</p>
+  <p><strong>Cookies da Meta (Facebook e Instagram):</strong> se você clicar em “Aceitar” no aviso da página Beauty Creators, usamos o Pixel da Meta (Meta Platforms) para medir os resultados dos nossos anúncios: a Meta recebe o registro de que a página foi visitada e de que uma inscrição foi enviada, junto com dados técnicos do navegador e os cookies dela. Nome, WhatsApp, Instagram e demais respostas do formulário não são enviados à Meta. A base legal é o seu consentimento (art. 7º, I, LGPD). Se clicar em “Recusar”, o Pixel não é carregado. Para mudar de ideia, use o botão “Alterar minha escolha de cookies” (em <a href="#cookies">Cookies e publicidade</a>) ou apague os dados de navegação deste site no seu navegador; o tratamento feito pela Meta segue a política de privacidade dela.</p>
 
   <h2>3. Dados coletados no contato e no atendimento</h2>
   <p>Quando você nos procura (por exemplo, pelo WhatsApp) ou realiza uma avaliação ou procedimento, podemos tratar:</p>
@@ -107,6 +129,7 @@ footer a{color:rgba(255,255,255,.5)}
   <ul>
     <li>Fornecedores de tecnologia que viabilizam o atendimento, como o WhatsApp (Meta) para comunicação e serviços de hospedagem e banco de dados (Vercel e Supabase);</li>
     <li>Provedores de inteligência artificial (Anthropic e OpenAI), para responder e transcrever as mensagens do WhatsApp, como descrito no item 3;</li>
+    <li>Google (Google Tag Manager e Google Ads), para medir os resultados dos nossos anúncios, conforme o item 2 e apenas com o seu consentimento para cookies;</li>
     <li>Contador(a) e órgãos públicos, para cumprimento de obrigações fiscais e legais;</li>
     <li>Autoridades judiciais ou administrativas, quando houver obrigação legal ou ordem nesse sentido.</li>
   </ul>
@@ -141,5 +164,62 @@ footer a{color:rgba(255,255,255,.5)}
 </footer>
 
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* Google Ads: clique no WhatsApp vira evento no dataLayer + aviso de cookies (LGPD, Consent Mode v2).
+   O padrão "negado" e a reaplicação do "Aceitar" ficam no <head> de cada página, antes da tag do Google. */
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  var gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+    if (!a) return;
+    var t = (a.textContent || "").replace(/\s+/g, " ").trim() || a.getAttribute("aria-label") || "";
+    window.dataLayer.push({ event: "whatsapp_click", pagina: location.pathname, texto_link: t.slice(0, 100) });
+  });
+  var KEY = "acz_ck", choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  if (choice === "sim" || choice === "nao" || document.getElementById("ck")) return;
+  var st = document.createElement("style");
+  st.textContent = ".acz-ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:150;max-width:540px;margin-inline:auto;background:#fff;color:#241E1B;border:1px solid rgba(101,84,71,.2);padding:16px 18px;box-shadow:0 18px 40px rgba(36,30,27,.2);font:14px/1.5 Jost,system-ui,sans-serif;text-align:left;transition:bottom .25s}" +
+    ".acz-ck p{margin:0 0 12px}.acz-ck a{color:inherit;text-decoration:underline}.acz-ck div{display:flex;gap:8px;justify-content:flex-end}" +
+    ".acz-ck button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #241E1B;border-radius:2px;background:#241E1B;color:#FAF9F6;font:500 11.5px/1.35 Jost,system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer}" +
+    ".acz-ck button.line{background:transparent;color:#241E1B}.acz-ck button:focus-visible{outline:2px solid #8A7150;outline-offset:3px}";
+  document.head.appendChild(st);
+  var ck = document.createElement("div");
+  ck.className = "acz-ck"; ck.id = "ck"; ck.setAttribute("role", "region"); ck.setAttribute("aria-label", "Cookies");
+  ck.innerHTML = '<p>Usamos cookies do Google para medir os resultados dos nossos anúncios e mostrar publicidade mais relevante. Você escolhe. <a href="/privacidade.html#cookies">Saiba mais</a></p>' +
+    '<div><button type="button" class="line" data-ck="nao">Recusar</button><button type="button" data-ck="sim">Aceitar</button></div>';
+  document.body.appendChild(ck);
+  ck.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ck]");
+    if (!b) return;
+    var v = b.getAttribute("data-ck");
+    try { localStorage.setItem(KEY, v); } catch (err) {}
+    if (v === "sim") gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" });
+    ck.remove();
+    window.removeEventListener("scroll", tick); window.removeEventListener("resize", tick);
+    if (mo) mo.disconnect();
+  });
+  // Fica acima dos botões fixos do WhatsApp (barra do celular e botão flutuante), sem cobri-los.
+  var bars = document.querySelectorAll(".wa-bar, .sbar, .wpp-fab");
+  function place() {
+    var off = 0, c = ck.getBoundingClientRect();
+    for (var i = 0; i < bars.length; i++) {
+      var el = bars[i], cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.position !== "fixed" || el.classList.contains("off") || !el.offsetHeight) continue;
+      var r = el.getBoundingClientRect();
+      if (r.right < c.left || r.left > c.right) continue;
+      off = Math.max(off, (parseFloat(cs.bottom) || 0) + el.offsetHeight);
+    }
+    ck.style.bottom = (off ? off + 10 : 12) + "px";
+  }
+  var raf = 0;
+  function tick() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; place(); }); }
+  var mo = "MutationObserver" in window ? new MutationObserver(tick) : null;
+  for (var j = 0; j < bars.length; j++) if (mo) mo.observe(bars[j], { attributes: true, attributeFilter: ["class", "style"] });
+  window.addEventListener("scroll", tick, { passive: true }); window.addEventListener("resize", tick);
+  place();
+})();
+</script>
 </body>
 </html>
