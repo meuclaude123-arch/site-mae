@@ -118,7 +118,9 @@
 })();
 /* Painel "Páginas do site" no sistema da clínica (ADR-099): visualização, até onde rolou, partes da
    página que apareceram, tempo com a página aberta e cliques. Sem cookie e sem identificar ninguém:
-   cada evento conta no máximo uma vez por página aberta e o sistema só guarda contagens por dia. */
+   cada evento conta UMA vez por pessoa (navegador) e página a cada 30 dias. O que já foi contado fica
+   só neste navegador (localStorage "acz_seen"); nenhum identificador vai para o sistema, que só guarda
+   contagens por dia. */
 (function () {
   var API = "https://andreia-cezar-gestao.vercel.app/api/public/site/track";
   if (!/(^|\.)andreiacezar\.com\.br$/.test(location.hostname)) return; // previews e testes locais não contam
@@ -142,7 +144,12 @@
   try { src = fresh ? null : sessionStorage.getItem("acz_src"); } catch { /* sem sessionStorage */ }
   if (!src) { src = detect(); try { sessionStorage.setItem("acz_src", src); } catch { /* idem */ } }
   var dev = matchMedia("(max-width: 820px), (pointer: coarse)").matches ? "celular" : "computador";
-  var q = [], done = {}, timer = 0;
+  var q = [], done = {}, timer = 0, SEEN = "acz_seen", WIN = 30 * 864e5, now = Date.now(), seen = {};
+  try { seen = JSON.parse(localStorage.getItem(SEEN) || "{}") || {}; } catch { seen = {}; }
+  for (var sk in seen) if (!seen[sk] || !seen[sk].t || now - seen[sk].t > WIN) delete seen[sk];
+  var here = seen[location.pathname] || (seen[location.pathname] = { t: now, e: {} });
+  var all = seen["*"] || (seen["*"] = { t: now, e: {} });
+  function remember() { try { var j = JSON.stringify(seen); localStorage.setItem(SEEN, j.length > 60000 ? "{}" : j); } catch { /* sem localStorage: conta por página aberta */ } }
   function flush() {
     clearTimeout(timer); timer = 0;
     if (!q.length) return;
@@ -150,8 +157,11 @@
     try { if (!(navigator.sendBeacon && navigator.sendBeacon(API, new Blob([body], { type: "text/plain" })))) fetch(API, { method: "POST", body: body, keepalive: true, mode: "no-cors" }); } catch { /* melhor esforço */ }
     if (q.length) timer = setTimeout(flush, 1000);
   }
-  function add(ev) { if (done[ev]) return; done[ev] = 1; q.push(ev); if (!timer) timer = setTimeout(flush, 4000); }
-  add("visita"); flush();
+  function push(ev) { q.push(ev); if (!timer) timer = setTimeout(flush, 4000); }
+  function add(ev) { if (done[ev] || here.e[ev]) return; done[ev] = here.e[ev] = 1; remember(); push(ev); }
+  // Uma vez por pessoa no site inteiro (total de pessoas sem somar a mesma pessoa em várias páginas).
+  function once(ev) { if (all.e[ev]) return; all.e[ev] = 1; remember(); push(ev); }
+  add("visita"); once("pessoa"); flush();
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
   window.addEventListener("pagehide", flush);
   // Rolagem: 25, 50, 75 e 100% (98% já conta como fim).
@@ -199,7 +209,7 @@
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var h = a.getAttribute("href") || "";
-    if (/wa\.me|whatsapp\.com/.test(h)) { add("clique_whatsapp"); add("clique_whatsapp-" + place(a)); flush(); }
+    if (/wa\.me|whatsapp\.com/.test(h)) { add("clique_whatsapp"); add("clique_whatsapp-" + place(a)); once("pessoa_whatsapp"); flush(); }
     else if (/maps\.app\.goo\.gl|goo\.gl\/maps|google\.[a-z.]+\/maps|maps\.google/.test(h)) add("clique_mapa");
     else if (/instagram\.com/.test(h)) add("clique_instagram");
     else if (/^tel:/.test(h)) add("clique_telefone");
