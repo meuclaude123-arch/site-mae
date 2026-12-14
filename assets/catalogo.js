@@ -116,3 +116,93 @@
   window.addEventListener("scroll", tick, { passive: true }); window.addEventListener("resize", tick);
   place();
 })();
+/* Painel "Páginas do site" no sistema da clínica (ADR-099): visualização, até onde rolou, partes da
+   página que apareceram, tempo com a página aberta e cliques. Sem cookie e sem identificar ninguém:
+   cada evento conta no máximo uma vez por página aberta e o sistema só guarda contagens por dia. */
+(function () {
+  var API = "https://andreia-cezar-gestao.vercel.app/api/public/site/track";
+  if (!/(^|\.)andreiacezar\.com\.br$/.test(location.hostname)) return; // previews e testes locais não contam
+  if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
+  var sp = new URLSearchParams(location.search), ua = navigator.userAgent, rh = "";
+  try { rh = document.referrer ? new URL(document.referrer).hostname : ""; } catch { /* sem referrer */ }
+  function detect() {
+    var us = (sp.get("utm_source") || "").toLowerCase(), um = (sp.get("utm_medium") || "").toLowerCase();
+    var paid = /cpc|ppc|paid|ads|anuncio|cpm/.test(um);
+    if (sp.get("gclid") || sp.get("gbraid") || sp.get("wbraid") || (/google/.test(us) && paid)) return "google_ads";
+    if (/facebook|instagram|^fb$|^ig$|meta/.test(us) && (paid || sp.get("utm_id") || sp.get("utm_content"))) return "meta_ads";
+    if (sp.get("ref")) return "link";
+    if (/(^|\.)google\./.test(rh)) return "google";
+    if (/instagram/.test(rh) || /Instagram/.test(ua) || us === "instagram" || us === "ig") return "instagram";
+    if (/facebook|fb\.com/.test(rh) || /FBAN|FBAV/.test(ua) || us === "facebook" || us === "fb" || sp.get("fbclid")) return "facebook";
+    if (rh && rh !== location.hostname && !/andreiacezar\.com\.br$/.test(rh)) return "outro";
+    return "direto";
+  }
+  // A origem é a da chegada ao site: quem veio do Google Ads e abriu outra página continua "Google Ads".
+  var src = null, fresh = /(^|&)(gclid|gbraid|wbraid|fbclid|utm_source|ref)=/.test(location.search.slice(1));
+  try { src = fresh ? null : sessionStorage.getItem("acz_src"); } catch { /* sem sessionStorage */ }
+  if (!src) { src = detect(); try { sessionStorage.setItem("acz_src", src); } catch { /* idem */ } }
+  var dev = matchMedia("(max-width: 820px), (pointer: coarse)").matches ? "celular" : "computador";
+  var q = [], done = {}, timer = 0;
+  function flush() {
+    clearTimeout(timer); timer = 0;
+    if (!q.length) return;
+    var body = JSON.stringify({ path: location.pathname, source: src, device: dev, events: q.splice(0, 40) });
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(API, new Blob([body], { type: "text/plain" })))) fetch(API, { method: "POST", body: body, keepalive: true, mode: "no-cors" }); } catch { /* melhor esforço */ }
+    if (q.length) timer = setTimeout(flush, 1000);
+  }
+  function add(ev) { if (done[ev]) return; done[ev] = 1; q.push(ev); if (!timer) timer = setTimeout(flush, 4000); }
+  add("visita"); flush();
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
+  window.addEventListener("pagehide", flush);
+  // Rolagem: 25, 50, 75 e 100% (98% já conta como fim).
+  var sc = 0;
+  function depth() {
+    sc = 0;
+    var h = document.documentElement.scrollHeight - innerHeight, p = h <= 0 ? 100 : (scrollY / h) * 100;
+    [25, 50, 75, 100].forEach(function (b) { if (p >= b - 2) add("rolagem_" + b); });
+  }
+  window.addEventListener("scroll", function () { if (!sc) sc = setTimeout(depth, 250); }, { passive: true });
+  depth();
+  // Partes da página: cada título (h2) que aparece na tela, com a posição para manter a ordem.
+  var slug = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
+  var hs = Array.prototype.slice.call(document.querySelectorAll("main h2, section h2")).filter(function (h) { return !h.closest("footer, .foot, nav"); });
+  if (hs.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { add(e.target.getAttribute("data-acz-sec")); io.unobserve(e.target); } });
+    });
+    hs.forEach(function (h, i) {
+      var k = ((i < 9 ? "0" : "") + (i + 1) + "-" + (slug(h.textContent || "") || "secao")).slice(0, 40).replace(/-+$/, "");
+      h.setAttribute("data-acz-sec", "secao_" + k);
+      io.observe(h);
+    });
+  }
+  // Tempo com a página visível na tela.
+  var secs = 0, tm = setInterval(function () {
+    if (document.visibilityState !== "visible") return;
+    secs++;
+    if (secs === 10 || secs === 30 || secs === 60 || secs === 120) add("tempo_" + secs + "s");
+    if (secs >= 120) clearInterval(tm);
+  }, 1000);
+  // Cliques: WhatsApp (e em que parte da página), mapa, Instagram, telefone e outras páginas do site.
+  function place(a) {
+    if (a.closest(".wa-bar, .sbar")) return "barra";
+    if (a.closest(".wpp-fab")) return "flutuante";
+    if (a.closest(".top, nav, .nav")) return "menu";
+    if (a.closest(".lp-hero, .lp-card, .p-intro, .hero-body, .hero")) return "topo";
+    if (a.closest(".lp-box, .lp-pk, .lp-total")) return "preco";
+    if (a.closest(".pc-cta, .cards, .fc-body, .lp-fc")) return "card";
+    if (a.closest(".cta-box, .contact-btns, .contact-in")) return "final";
+    if (a.closest("footer, .foot")) return "rodape";
+    return "meio";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (/wa\.me|whatsapp\.com/.test(h)) { add("clique_whatsapp"); add("clique_whatsapp-" + place(a)); flush(); }
+    else if (/maps\.app\.goo\.gl|goo\.gl\/maps|google\.[a-z.]+\/maps|maps\.google/.test(h)) add("clique_mapa");
+    else if (/instagram\.com/.test(h)) add("clique_instagram");
+    else if (/^tel:/.test(h)) add("clique_telefone");
+    else if (a.hostname === location.hostname && a.pathname !== location.pathname) add("clique_outra-pagina");
+  }, true);
+})();
